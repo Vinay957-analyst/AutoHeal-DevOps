@@ -2,7 +2,7 @@
 
 AUTOHEAL is a beginner-friendly but production-minded monitoring platform that shows service health, Docker container state, incidents, and uptime in a responsive operations dashboard.
 
-Repository: https://github.com/Vinay957-analyst/AutoHeal-DevOps
+
 
 ## What it does
 
