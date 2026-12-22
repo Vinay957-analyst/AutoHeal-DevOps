@@ -1,0 +1,21 @@
+services:
+  autoheal:
+    build:
+      context: .
+    container_name: autoheal
+    ports:
+      - "5000:5000"
+    environment:
+      MONITORED_SERVICES: "platform=http://127.0.0.1:5000/health"
+      MONITOR_INTERVAL_SECONDS: "15"
+      AUTOHEAL_ENABLED: "true"
+      CONTAINER_MONITORING: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
